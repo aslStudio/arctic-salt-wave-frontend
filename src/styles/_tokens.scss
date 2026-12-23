@@ -1,0 +1,65 @@
+// Дизайн-токены «Волна». Подключается в модулях через @use '@/styles/tokens' as *;
+$navy: #1d2b45;
+$navy-deep: rgb(14 22 38);
+$cream: #f6f1e7;
+$sand: #eae0cf;
+$paper: #fbf8f2;
+
+$line: rgba(29, 43, 69, 0.15);
+$line-strong: rgba(29, 43, 69, 0.35);
+
+$font: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+$bp-mobile: 767px; // макет мобилки — 390
+$bp-tablet: 1199px; // макет десктопа — 1440
+
+$gutter: clamp(16px, 3.9vw, 56px);
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop-only {
+  @media (min-width: #{$bp-mobile + 1}) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin cap($size: 12px) {
+  font-size: $size;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@mixin focus-ring($color: $navy) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: 3px;
+  }
+}

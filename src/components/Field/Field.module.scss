@@ -1,0 +1,76 @@
+@use 'styles/tokens' as *;
+
+.field {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.label {
+  position: absolute;
+  left: 14px;
+  top: -9px;
+  z-index: 1;
+  padding: 0 6px;
+  background: $paper;
+  font-size: 11px;
+  line-height: 18px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $navy;
+  pointer-events: none;
+}
+
+.control {
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 0 18px;
+  border: 1.5px solid rgba(29, 43, 69, 0.45);
+  border-radius: 14px;
+  background: $paper;
+  font-size: 15px;
+  color: $navy;
+  outline: none;
+  resize: none;
+  transition:
+    border-color 0.3s $ease-out,
+    box-shadow 0.3s $ease-out;
+
+  &::placeholder {
+    color: rgba(29, 43, 69, 0.55);
+  }
+
+  &:hover {
+    border-color: rgba(29, 43, 69, 0.7);
+  }
+
+  &:focus {
+    border-color: $navy;
+    box-shadow: 0 0 0 4px rgba(29, 43, 69, 0.08);
+  }
+}
+
+.multiline .control {
+  height: 110px;
+  padding-top: 18px;
+  line-height: 1.5;
+}
+
+.invalid .control {
+  border-color: #a8442f;
+}
+
+.error {
+  display: block;
+  margin: 6px 0 0 18px;
+  font-size: 12px;
+  color: #a8442f;
+  animation: err-in 0.3s $ease-out;
+}
+
+@keyframes err-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

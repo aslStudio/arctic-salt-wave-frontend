@@ -1,0 +1,214 @@
+@use 'styles/tokens' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: $sand;
+  @include focus-ring;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.image {
+  transition: transform 1.2s $ease-out;
+}
+
+// второе фото проявляется при наведении (opacity .5s — как в макете)
+.hover {
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.5s ease,
+    transform 1.2s $ease-out;
+}
+
+.card {
+  @include hover {
+    .hover {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .image {
+      transform: scale(1.04);
+    }
+  }
+}
+
+.title {
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  margin: 16px 0 12px;
+
+  @include mobile {
+    font-size: 12px;
+    margin: 12px 0 10px;
+    min-height: 2.7em;
+  }
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  margin-top: auto;
+}
+
+.weights {
+  display: flex;
+  gap: 6px;
+}
+
+.weight {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid $line-strong;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s $ease-out,
+    color 0.3s $ease-out,
+    border-color 0.3s $ease-out,
+    transform 0.2s $ease-out;
+  @include focus-ring;
+
+  @include hover {
+    border-color: $navy;
+  }
+  &:active {
+    transform: scale(0.92);
+  }
+
+  @include mobile {
+    width: 28px;
+    height: 28px;
+    font-size: 9.5px;
+  }
+}
+
+.wide {
+  width: auto;
+  padding: 0 14px;
+  border-radius: 999px;
+
+  @include mobile {
+    width: auto;
+    padding: 0 10px;
+  }
+}
+
+.active {
+  background: $navy;
+  color: $cream;
+  border-color: $navy;
+}
+
+.price {
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  animation: price-in 0.45s $ease-out;
+
+  @include mobile {
+    font-size: 14px;
+  }
+}
+
+@keyframes price-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.add {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 44px;
+  border: 1px solid $navy;
+  overflow: hidden;
+  isolation: isolate;
+  @include cap(12px);
+  transition: color 0.45s $ease-out;
+  @include focus-ring;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: $navy;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s $ease-out;
+  }
+
+  @include hover {
+    color: $cream;
+    &::before {
+      transform: scaleX(1);
+    }
+  }
+
+  > span {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition:
+      transform 0.45s $ease-out,
+      opacity 0.3s;
+  }
+
+  @include mobile {
+    height: 38px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+}
+
+.addDone {
+  transform: translateY(120%);
+  opacity: 0;
+}
+
+.added {
+  color: $cream;
+  &::before {
+    transform: scaleX(1);
+  }
+  .addLabel {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  .addDone {
+    transform: none;
+    opacity: 1;
+  }
+}

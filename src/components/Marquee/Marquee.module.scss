@@ -1,0 +1,32 @@
+@use 'styles/tokens' as *;
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  gap: var(--gap);
+  animation: marquee var(--duration) linear infinite;
+
+  .marquee:hover & {
+    animation-play-state: paused;
+  }
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.group {
+  display: flex;
+  gap: var(--gap);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-50% - var(--gap) / 2));
+  }
+}

@@ -1,0 +1,190 @@
+@use 'styles/tokens' as *;
+
+.catalog {
+  padding: 250px $gutter 100px;
+  text-align: center;
+
+  @include mobile {
+    padding: 72px 16px 64px;
+  }
+}
+
+.cap {
+  @include cap;
+  @include mobile {
+    font-size: 10px;
+  }
+}
+
+.title {
+  font-weight: 500;
+  font-size: clamp(32px, 3.05vw, 44px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 14px 0 28px;
+
+  @include mobile {
+    font-size: 24px;
+    margin: 10px 0 20px;
+  }
+}
+
+.tabsWrap {
+  margin-bottom: 56px;
+
+  @include mobile {
+    margin: 0 -16px 28px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.tabs {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  @include mobile {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 6px;
+    width: max-content;
+    padding: 0 16px;
+  }
+}
+
+.pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  background: $navy;
+  transition:
+    transform 0.55s $ease-out,
+    width 0.55s $ease-out,
+    opacity 0.3s;
+  pointer-events: none;
+}
+
+.tab {
+  position: relative;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid $line-strong;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition:
+    color 0.4s $ease-out,
+    border-color 0.4s $ease-out;
+  @include focus-ring;
+
+  @include hover {
+    border-color: $navy;
+  }
+
+  @include mobile {
+    flex: none;
+    height: 34px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+}
+
+.tabActive {
+  color: $cream;
+  border-color: $navy;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 56px 28px;
+  min-height: 200px;
+
+  @include tablet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include mobile {
+    gap: 32px 12px;
+  }
+}
+
+.item {
+  animation: card-in 0.8s $ease-out both;
+  animation-delay: calc(var(--i) * 90ms);
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+
+.skeleton {
+  text-align: left;
+
+  div,
+  span {
+    display: block;
+    border-radius: 2px;
+    background: linear-gradient(90deg, $sand 0%, #f2ece1 50%, $sand 100%) 0 0 / 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+  div {
+    aspect-ratio: 1;
+  }
+  span {
+    height: 14px;
+    margin-top: 16px;
+    width: 70%;
+  }
+  span + span {
+    height: 44px;
+    width: 100%;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.empty {
+  grid-column: 1 / -1;
+  max-width: 460px;
+  margin: 40px auto;
+  line-height: 1.7;
+  opacity: 0.75;
+  animation: card-in 0.8s $ease-out both;
+}
+
+.more {
+  margin-top: 64px;
+
+  @include mobile {
+    margin-top: 36px;
+  }
+}
+
+.moreBtn {
+  padding: 0 48px;
+}

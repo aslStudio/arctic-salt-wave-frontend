@@ -1,0 +1,152 @@
+@use 'styles/tokens' as *;
+
+.types {
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+  color: $cream;
+  background: $navy;
+
+  @include mobile {
+    height: auto;
+  }
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.25);
+  will-change: transform;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 22, 38, 0.55), rgba(14, 22, 38, 0.25) 40%, rgba(14, 22, 38, 0.7));
+}
+
+.inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+  padding: 64px $gutter 56px;
+
+  @include mobile {
+    gap: 16px;
+    padding: 28px 16px 30px;
+  }
+}
+
+.head {
+  text-align: center;
+  @include mobile {
+    text-align: left;
+  }
+}
+
+.cap {
+  @include cap;
+  @include mobile {
+    font-size: 10px;
+  }
+}
+
+.title {
+  font-weight: 500;
+  font-size: clamp(30px, 3.05vw, 44px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 12px;
+
+  @include mobile {
+    font-size: 20px;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-top: 6px;
+  }
+}
+
+.list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  @include mobile {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px 14px 24px;
+  border-radius: 999px;
+  background: rgba(246, 241, 231, 0.14);
+  border: 1px solid rgba(246, 241, 231, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background-color 0.45s $ease-out,
+    border-color 0.45s $ease-out,
+    transform 0.45s $ease-out;
+  @include focus-ring($cream);
+
+  b {
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  span {
+    font-size: 13px;
+    opacity: 0.8;
+  }
+
+  i {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: 50%;
+    background: $cream;
+    color: $navy;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.45s $ease-out;
+  }
+
+  @include hover {
+    background: rgba(246, 241, 231, 0.26);
+    border-color: $cream;
+    transform: translateY(-3px);
+    i {
+      transform: translateX(4px) rotate(-45deg);
+    }
+  }
+
+  @include mobile {
+    justify-content: space-between;
+    height: 46px;
+    padding: 0 8px 0 18px;
+    background: none;
+    border-color: rgba(246, 241, 231, 0.5);
+    backdrop-filter: none;
+
+    b {
+      font-size: 12px;
+    }
+    span {
+      display: none;
+    }
+  }
+}

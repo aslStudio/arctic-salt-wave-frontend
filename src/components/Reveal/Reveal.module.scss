@@ -1,0 +1,20 @@
+@use 'styles/tokens' as *;
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s $ease-out var(--delay, 0ms),
+    transform 0.9s $ease-out var(--delay, 0ms);
+
+  @include reduced-motion {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.visible {
+  opacity: 1;
+  transform: none;
+}
